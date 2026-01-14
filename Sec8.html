@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSPL Master Quiz & Cheat Sheet</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #bb86fc;
+            --accent-hover: #9965f4;
+            --gold: #ffd700;
+            --gold-dim: rgba(255, 215, 0, 0.1);
+            --success: #03dac6;
+            --success-bg: rgba(3, 218, 198, 0.15);
+            --error: #cf6679;
+            --error-bg: rgba(207, 102, 121, 0.15);
+            --border: #333;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header & Nav */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #2a2a2a 0%, #121212 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Islamic Quote Styling */
+        .islamic-quote {
+            margin: 30px auto;
+            max-width: 600px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: var(--gold-dim);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .arabic-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+            direction: rtl;
+        }
+
+        .ref-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: rgba(255, 215, 0, 0.2);
+            margin: 10px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin: 30px 0 20px 0;
+            font-size: 1.5rem;
+        }
+
+        /* Question Cards (Part 1) */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #2c2c2c;
+            border: 1px solid #444;
+            color: var(--text-main);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #383838;
+            border-color: var(--text-muted);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        /* Feedback States */
+        .option-btn.correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background: var(--error-bg) !important;
+            border-color: var(--error) !important;
+            color: var(--error);
+        }
+
+        .feedback-area {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .feedback-area.visible {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .feedback-title.success { color: var(--success); }
+        .feedback-title.error { color: var(--error); }
+
+        /* Calculation Exam (Part 2) */
+        .calc-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .calc-input {
+            background: #2c2c2c;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 150px;
+        }
+
+        .calc-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .check-btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .check-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .calc-result {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .calc-result.show { display: block; }
+
+        /* Cheat Sheet Styling */
+        .cheat-sheet {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .cheat-section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .cheat-section:last-child {
+            border-bottom: none;
+        }
+
+        .cheat-section h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .formula {
+            background: #000;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            margin: 10px 0;
+            color: #ffeb3b;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #444;
+        }
+
+        th {
+            background: #252525;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .brand-name {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .nav { flex-direction: column; width: 100%; }
+            .tab-btn { width: 100%; }
+            .arabic-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>😈 FSPL Interactive Quiz</h1>
+        <p class="subtitle">Master Free-Space Path Loss | Part 1: Tricky MCQs | Part 2: Mini Exam</p>
+        
+        <!-- Islamic Quotes -->
+        <div class="islamic-quote">
+            <p class="arabic-text">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+            <span class="ref-text">[Surah Taha: 114]</span>
+            
+            <div class="divider"></div>
+            
+            <p class="arabic-text">"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ"</p>
+            <span class="ref-text">[Sunan Ibn Majah]</span>
+        </div>
+
+        <nav>
+            <button class="tab-btn active" onclick="switchTab('part1')">Part 1: Tricky MCQs</button>
+            <button class="tab-btn" onclick="switchTab('part2')">Part 2: Mini Exam</button>
+            <button class="tab-btn" onclick="switchTab('cheatsheet')">📝 Cheat Sheet</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PART 1: MCQS -->
+        <section id="part1" class="section-content active">
+            <h2>Tricky MCQs</h2>
+
+            <!-- Q1 -->
+            <div class="card" id="q1">
+                <div class="question-text">Q1. Which factor does NOT affect free-space path loss?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q1')">A) Distance</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q1')">B) Frequency</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q1')">C) Antenna polarization</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q1')">D) Wavelength</button>
+                </div>
+                <div class="feedback-area" id="fspl-q1">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>Trap: الطلاب بتفتكر أي حاجة في الإرسال تأثر → FSPL يعتمد فقط على distance & frequency.</p>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="card" id="q2">
+                <div class="question-text">Q2. If distance is doubled while frequency remains constant, FSPL will:</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q2')">A) Increase by 3 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q2')">B) Increase by 6 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q2')">C) Decrease by 6 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q2')">D) Remain unchanged</button>
+                </div>
+                <div class="feedback-area" id="fspl-q2">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>Reason: FSPL ∝ 20 log(d). Doubling distance adds 6 dB loss.</p>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="card" id="q3">
+                <div class="question-text">Q3. A signal at 2 GHz has FSPL = X dB. At the same distance, what happens to FSPL at 4 GHz?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q3')">A) Decreases by 3 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q3')">B) Increases by 3 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q3')">C) Increases by 6 dB</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q3')">D) Remains the same</button>
+                </div>
+                <div class="feedback-area" id="fspl-q3">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>Trap: doubling frequency → +6 dB loss.</p>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="card" id="q4">
+                <div class="question-text">Q4. Which FSPL formula is valid when distance is in km and frequency in MHz?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q4')">A) FSPL = 20log(d) + 20log(f)</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q4')">B) FSPL = 32.44 + 20log(d) + 20log(f)</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q4')">C) FSPL = 20log(4πR/λ)</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q4')">D) FSPL = 10log(d·f)</button>
+                </div>
+                <div class="feedback-area" id="fspl-q4">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>The constant 32.44 is specific to using km and MHz units.</p>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="card" id="q5">
+                <div class="question-text">Q5. Free-space path loss occurs because:</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q5')">A) RF waves are absorbed by air</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q5')">B) Energy is lost as heat</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q5')">C) Waves spread over a larger area</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q5')">D) Antennas are inefficient</button>
+                </div>
+                <div class="feedback-area" id="fspl-q5">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>It's purely geometric. Energy spreads out as the sphere gets larger.</p>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="card" id="q6">
+                <div class="question-text">Q6. If wavelength increases, FSPL:</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q6')">A) Increases</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q6')">B) Decreases</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q6')">C) Remains constant</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q6')">D) Becomes zero</button>
+                </div>
+                <div class="feedback-area" id="fspl-q6">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>Trap: λ ↑ → f ↓ → FSPL ↓</p>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="card" id="q7">
+                <div class="question-text">Q7. FSPL represents:</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q7')">A) Maximum propagation loss</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q7')">B) Minimum possible propagation loss</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q7')">C) Loss due to obstacles</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q7')">D) Multipath fading</button>
+                </div>
+                <div class="feedback-area" id="fspl-q7">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>In the real world, loss is always higher due to environment, but FSPL is the theoretical minimum.</p>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="card" id="q8">
+                <div class="question-text">Q8. A received signal is very weak even with no obstacles. The most likely reason is:</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q8')">A) Multipath fading</button>
+                    <button class="option-btn" onclick="checkMCQ(this, true, 'fspl-q8')">B) Free-space path loss</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q8')">C) Noise figure</button>
+                    <button class="option-btn" onclick="checkMCQ(this, false, 'fspl-q8')">D) Interference</button>
+                </div>
+                <div class="feedback-area" id="fspl-q8">
+                    <span class="feedback-title">✅ Correct!</span>
+                    <p>Without obstacles, the geometry of space itself causes the attenuation.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PART 2: MINI EXAM -->
+        <section id="part2" class="section-content">
+            <h2>Mini Exam (Solved)</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Calculate the values and enter the number below.</p>
+
+            <!-- Exam Q1 -->
+            <div class="card">
+                <div class="question-text">
+                    Question 1:<br>
+                    A wireless link operates at f = 900 MHz and d = 5 km. Calculate the FSPL.
+                </div>
+                <div style="font-size: 0.9rem; color: #888; margin: 10px 0;">
+                    Hint: 32.44 + 20log(5) + 20log(900)
+                </div>
+                <div class="calc-input-group">
+                    <input type="number" step="0.01" class="calc-input" id="input-ex1" placeholder="0.00">
+                    <button class="check-btn" onclick="checkExam(1, 105.44, 0.1)">Check Answer</button>
+                </div>
+                <div class="calc-result" id="result-ex1"></div>
+                <div class="feedback-area" id="feedback-ex1" style="display:none; margin-top:10px;">
+                    <strong>Solution:</strong><br>
+                    FSPL = 32.44 + 20log(5) + 20log(900)<br>
+                    20log(5) ≈ 14<br>
+                    20log(900) ≈ 59<br>
+                    FSPL = 32.44 + 14 + 59 = <strong>105.44 dB</strong>
+                </div>
+            </div>
+
+            <!-- Exam Q2 -->
+            <div class="card">
+                <div class="question-text">
+                    Question 2:<br>
+                    If FSPL = 94 dB at 1 GHz, estimate the distance (in km).
+                </div>
+                <div style="font-size: 0.9rem; color: #888; margin: 10px 0;">
+                    Hint: 94 = 32.44 + 20log(d) + 60
+                </div>
+                <div class="calc-input-group">
+                    <input type="number" step="0.01" class="calc-input" id="input-ex2" placeholder="0.00">
+                    <button class="check-btn" onclick="checkExam(2, 1.2, 0.1)">Check Answer</button>
+                </div>
+                <div class="calc-result" id="result-ex2"></div>
+                <div class="feedback-area" id="feedback-ex2" style="display:none; margin-top:10px;">
+                    <strong>Solution:</strong><br>
+                    94 = 32.44 + 20log(d) + 60<br>
+                    20log(d) = 1.56 ⇒ d ≈ <strong>1.2 km</strong>
+                </div>
+            </div>
+
+            <!-- Exam Q3 -->
+            <div class="card">
+                <div class="question-text">
+                    Question 3:<br>
+                    A transmitter sends 20 dBm with antenna gains 3 dB each. FSPL = 100 dB. Find received power (in dBm).
+                </div>
+                <div style="font-size: 0.9rem; color: #888; margin: 10px 0;">
+                    Hint: Pr = Pt + Gt + Gr - FSPL
+                </div>
+                <div class="calc-input-group">
+                    <input type="number" step="1" class="calc-input" id="input-ex3" placeholder="-0">
+                    <button class="check-btn" onclick="checkExam(3, -74, 1)">Check Answer</button>
+                </div>
+                <div class="calc-result" id="result-ex3"></div>
+                <div class="feedback-area" id="feedback-ex3" style="display:none; margin-top:10px;">
+                    <strong>Solution:</strong><br>
+                    Pr = 20 + 3 + 3 - 100 = <strong>-74 dBm</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHEAT SHEET -->
+        <section id="cheatsheet" class="section-content">
+            <h2>FSPL Cheat Sheet</h2>
+            <div class="cheat-sheet">
+                
+                <div class="cheat-section">
+                    <h3>🔹 Definition</h3>
+                    <ul>
+                        <li>FSPL is the signal power loss during propagation in free space.</li>
+                        <li>Occurs even without obstacles.</li>
+                        <li>Cause: Spherical spreading of RF waves.</li>
+                    </ul>
+                </div>
+
+                <div class="cheat-section">
+                    <h3>🔹 Key Factors</h3>
+                    <ul>
+                        <li>Distance (d) ↑ → FSPL ↑</li>
+                        <li>Frequency (f) ↑ → FSPL ↑</li>
+                        <li>Wavelength (λ) ↑ → FSPL ↓</li>
+                    </ul>
+                </div>
+
+                <div class="cheat-section">
+                    <h3>🔹 Core Formulas</h3>
+                    <p>1️⃣ Wavelength Form (R = distance in meters)</p>
+                    <div class="formula">FSPL(dB) = 20log(R) + 20log(4π) - 20log(λ)</div>
+                    
+                    <p style="margin-top:15px;">2️⃣ Practical Formula (km & MHz)</p>
+                    <div class="formula">FSPL(dB) = 32.44 + 20log(d<sub>km</sub>) + 20log(f<sub>MHz</sub>)</div>
+
+                    <p style="margin-top:15px;">3️⃣ Wavelength Relation</p>
+                    <div class="formula">λ = c / f  (c = 3×10<sup>8</sup> m/s)</div>
+                </div>
+
+                <div class="cheat-section">
+                    <h3>🔹 Doubling Rules (IMPORTANT)</h3>
+                    <table>
+                        <tr>
+                            <th>Change</th>
+                            <th>Effect on FSPL</th>
+                        </tr>
+                        <tr>
+                            <td>Distance × 2</td>
+                            <td>+6 dB</td>
+                        </tr>
+                        <tr>
+                            <td>Frequency × 2</td>
+                            <td>+6 dB</td>
+                        </tr>
+                        <tr>
+                            <td>Wavelength × 2</td>
+                            <td>-6 dB</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheat-section">
+                    <h3>🔹 Received Power Formula</h3>
+                    <div class="formula">Pr = Pt + Gt + Gr - FSPL</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created By <span class="brand-name">ByteMind</span></p>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Remove active class from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            // Remove active class from sections
+            document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+            
+            // Add active to clicked button
+            event.currentTarget.classList.add('active');
+            // Show target section
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // MCQ Logic (Part 1)
+        function checkMCQ(button, isCorrect, feedbackId) {
+            const card = button.closest('.card');
+            const feedbackDiv = document.getElementById(feedbackId);
+            const allButtons = card.querySelectorAll('.option-btn');
+            const feedbackTitle = feedbackDiv.querySelector('.feedback-title');
+
+            // Disable all buttons to prevent multiple guesses
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedbackTitle.textContent = "✅ Correct!";
+                feedbackTitle.className = "feedback-title success";
+            } else {
+                button.classList.add('wrong');
+                feedbackTitle.textContent = "❌ Incorrect!";
+                feedbackTitle.className = "feedback-title error";
+                
+                // Find the correct button automatically and highlight it
+                allButtons.forEach(btn => {
+                    // We check the onclick attribute string to see if it passes 'true'
+                    if(btn.getAttribute('onclick').includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            feedbackDiv.classList.add('visible');
+        }
+
+        // Mini Exam Logic (Part 2)
+        function checkExam(questionNum, correctVal, tolerance) {
+            const inputId = `input-ex${questionNum}`;
+            const resultId = `result-ex${questionNum}`;
+            const feedbackId = `feedback-ex${questionNum}`;
+            
+            const inputField = document.getElementById(inputId);
+            const resultDiv = document.getElementById(resultId);
+            const feedbackDiv = document.getElementById(feedbackId);
+            
+            const userVal = parseFloat(inputField.value);
+
+            if (isNaN(userVal)) {
+                resultDiv.textContent = "Please enter a valid number.";
+                resultDiv.className = "calc-result show";
+                resultDiv.style.color = "var(--text-muted)";
+                return;
+            }
+
+            const diff = Math.abs(userVal - correctVal);
+
+            if (diff <= tolerance) {
+                resultDiv.textContent = `✅ Correct! (${correctVal})`;
+                resultDiv.style.color = "var(--success)";
+                feedbackDiv.style.display = "block"; // Show full solution
+            } else {
+                resultDiv.textContent = `❌ Incorrect. Try again.`;
+                resultDiv.style.color = "var(--error)";
+                feedbackDiv.style.display = "none";
+            }
+            resultDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>
